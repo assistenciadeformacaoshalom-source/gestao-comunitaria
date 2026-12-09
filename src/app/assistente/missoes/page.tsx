@@ -1,5 +1,3 @@
-import { ModuloEmConstrucao } from "@/components/ModuloEmConstrucao";
-
-export default function PaginaModulo() {
-  return <ModuloEmConstrucao titulo="Missões" descricao="Cadastre e gerencie as missões." />;
-}
+import { GestaoMissoes } from "@/components/estrutura/GestaoMissoes";
+export default function Pagina() { return <GestaoMissoes />; }
+export const instant = false;

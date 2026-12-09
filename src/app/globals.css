@@ -514,3 +514,202 @@ button {
   .indicador-carregamento { animation: none; }
   .menu-lateral, .cartao-atalho, .item-navegacao { transition: none; }
 }
+
+
+/* Módulos de estrutura: missões e casas comunitárias */
+.estrutura-boas-vindas { align-items: center; }
+.botao-primario-estrutura, .botao-secundario-estrutura { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 8px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .18s, border-color .18s; }
+.botao-primario-estrutura { color: #fff; border: 1px solid #315D48; background: #315D48; }
+.botao-primario-estrutura:hover { background: #254B39; }
+.botao-primario-estrutura:disabled { opacity: .5; cursor: not-allowed; }
+.botao-secundario-estrutura { color: #52655A; border: 1px solid #DFE7E0; background: #fff; }
+.botao-secundario-estrutura:hover { background: #F5F8F5; }
+.estrutura-resumo { display: flex; align-items: center; gap: 15px; margin: 20px 0; padding: 15px 18px; border: 1px solid #E5EBE6; border-radius: 11px; background: #fff; }
+.estrutura-resumo-icone { width: 40px; height: 40px; display: grid; place-items: center; color: #416A57; border-radius: 10px; background: #EDF3EE; }
+.estrutura-resumo > div:not(.estrutura-resumo-icone):not(.estrutura-resumo-divisor) { display: flex; flex-direction: column; gap: 3px; }
+.estrutura-resumo strong { color: #3B5144; font-size: 17px; line-height: 1.1; }
+.estrutura-resumo span { color: #89968E; font-size: 9px; }
+.estrutura-resumo-divisor { width: 1px; height: 31px; margin: 0 4px; background: #E8EDE9; }
+.estrutura-painel { overflow: hidden; border: 1px solid #E5EBE6; border-radius: 11px; background: #fff; box-shadow: var(--sombra-suave); }
+.estrutura-painel-topo { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 19px; border-bottom: 1px solid #EDF1ED; }
+.estrutura-painel-topo h2 { margin: 0; color: #3E5146; font-size: 13px; font-weight: 700; }
+.estrutura-painel-topo p { margin: 5px 0 0; color: #929E96; font-size: 9px; }
+.estrutura-busca { min-width: 205px; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #91A097; border: 1px solid #E3EAE4; border-radius: 7px; background: #FAFCFA; }
+.estrutura-busca input { width: 100%; min-width: 0; color: #52655A; border: 0; outline: 0; background: transparent; font: inherit; font-size: 10px; }
+.estrutura-busca input::placeholder { color: #A4AEA7; }
+.estrutura-filtros { display: flex; align-items: center; gap: 8px; }
+.estrutura-filtros select, .estrutura-formulario select { min-height: 34px; max-width: 220px; padding: 0 28px 0 10px; color: #607166; border: 1px solid #E3EAE4; border-radius: 7px; background: #FAFCFA; font: inherit; font-size: 10px; }
+.estrutura-tabela-wrap { width: 100%; overflow-x: auto; }
+.estrutura-tabela { width: 100%; border-collapse: collapse; text-align: left; }
+.estrutura-tabela th { padding: 11px 15px; color: #8A988F; background: #FAFCFA; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.estrutura-tabela td { padding: 13px 15px; color: #68796E; border-top: 1px solid #F0F3F0; font-size: 10px; vertical-align: middle; }
+.estrutura-tabela td strong { color: #405448; font-size: 10px; }
+.estrutura-tabela tr:hover td { background: #FCFDFC; }
+.coluna-acoes { width: 155px; }
+.texto-secundario { color: #A5AFA8; }
+.estrutura-status { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 20px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.status-ativa { color: #477354; background: #EDF5EE; }
+.status-inativa { color: #8B7660; background: #F5F0E9; }
+.estrutura-acoes { display: flex; align-items: center; gap: 7px; }
+.botao-icone-estrutura { width: 30px; height: 30px; display: inline-grid; place-items: center; color: #688073; border: 1px solid #E5EBE6; border-radius: 7px; background: #fff; cursor: pointer; }
+.botao-icone-estrutura:hover { color: #315D48; border-color: #C9D9CC; background: #F7FAF7; }
+.botao-texto-estrutura { display: inline-flex; align-items: center; gap: 5px; padding: 5px 3px; color: #77877D; border: 0; background: transparent; font: inherit; font-size: 9px; cursor: pointer; white-space: nowrap; }
+.botao-texto-estrutura:hover { color: #315D48; }
+.estrutura-carregando { min-height: 190px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #829187; font-size: 10px; }
+.girando { animation: estrutura-giro 1s linear infinite; }
+@keyframes estrutura-giro { to { transform: rotate(360deg); } }
+.estrutura-alerta { display: flex; align-items: center; gap: 8px; margin: 13px 0; padding: 10px 12px; border-radius: 8px; font-size: 10px; }
+.estrutura-alerta button { display: inline-grid; place-items: center; margin-left: auto; color: inherit; border: 0; background: transparent; cursor: pointer; }
+.estrutura-alerta.sucesso { color: #477354; border: 1px solid #DDEBDD; background: #F4F9F3; }
+.estrutura-alerta.erro { color: #9A5149; border: 1px solid #F0DEDB; background: #FFF7F5; }
+.estrutura-alerta.informacao { color: #6D765A; border: 1px solid #E9E8D8; background: #FBFAF2; }
+.estrutura-modal-fundo { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(17, 35, 25, .45); }
+.estrutura-modal { width: min(100%, 490px); max-height: min(90dvh, 720px); overflow-y: auto; padding: 22px; border: 1px solid #E5EBE6; border-radius: 13px; background: #fff; box-shadow: 0 24px 70px rgba(10, 30, 18, .2); }
+.estrutura-modal-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+.estrutura-modal-topo h2 { margin: 5px 0 0; color: #3B5144; font-family: var(--fonte-titulos); font-size: 18px; font-weight: 400; }
+.estrutura-formulario { display: flex; flex-direction: column; gap: 14px; }
+.estrutura-formulario > label:not(.estrutura-check) { display: flex; flex-direction: column; gap: 6px; color: #52655A; font-size: 10px; font-weight: 700; }
+.estrutura-formulario label > span { color: #A45D4D; }
+.estrutura-formulario input:not([type="checkbox"]), .estrutura-formulario textarea { width: 100%; padding: 10px 11px; color: #4F6256; border: 1px solid #DFE7E0; border-radius: 7px; outline: 0; background: #FCFDFC; font: inherit; font-size: 11px; font-weight: 400; }
+.estrutura-formulario input:focus, .estrutura-formulario textarea:focus, .estrutura-formulario select:focus { border-color: #9AB6A1; box-shadow: 0 0 0 3px rgba(91, 133, 103, .1); }
+.estrutura-formulario textarea { resize: vertical; }
+.estrutura-formulario select { width: 100%; max-width: none; min-height: 39px; }
+.estrutura-check { display: flex; align-items: center; gap: 8px; color: #607166; font-size: 10px; font-weight: 500; }
+.estrutura-check input { accent-color: #416A57; }
+.estrutura-modal-acoes { display: flex; justify-content: flex-end; gap: 9px; margin-top: 5px; padding-top: 14px; border-top: 1px solid #EDF1ED; }
+@media (max-width: 760px) {
+  .estrutura-boas-vindas { align-items: flex-start; }
+  .estrutura-painel-topo { align-items: flex-start; flex-direction: column; }
+  .estrutura-filtros { width: 100%; align-items: stretch; flex-direction: column; }
+  .estrutura-busca, .estrutura-filtros select { width: 100%; max-width: none; }
+  .estrutura-resumo { gap: 10px; padding: 13px; }
+  .estrutura-resumo-icone { width: 34px; height: 34px; flex: 0 0 34px; }
+  .estrutura-resumo strong { font-size: 15px; }
+  .estrutura-resumo span { font-size: 8px; }
+}
+@media (max-width: 480px) {
+  .estrutura-resumo { flex-wrap: wrap; }
+  .estrutura-resumo-divisor { display: none; }
+  .estrutura-resumo > div:not(.estrutura-resumo-icone):not(.estrutura-resumo-divisor) { min-width: 65px; }
+  .estrutura-modal { padding: 18px; }
+  .estrutura-modal-acoes { flex-direction: column-reverse; }
+  .estrutura-modal-acoes button { width: 100%; }
+}
+
+/* =========================================================
+   AJUSTE VISUAL — ambiente interno e módulos de estrutura
+   Mantém a identidade visual e melhora leitura e proporções.
+   ========================================================= */
+
+/* Navegação e cabeçalho */
+.menu-lateral { width: 280px; flex-basis: 280px; padding: 28px 18px 20px; }
+.marca-simbolo { width: 46px; height: 46px; flex-basis: 46px; }
+.marca-textos strong { font-size: 16px; }
+.marca-textos span { font-size: 9px; letter-spacing: 1.35px; }
+.menu-legenda { font-size: 10px; padding-bottom: 13px; }
+.item-navegacao { min-height: 48px; font-size: 14px; padding-inline: 13px; }
+.cartao-ajuda { padding: 16px; }
+.cartao-ajuda strong { font-size: 13px; }
+.cartao-ajuda p { font-size: 12px; }
+.versao-sistema { font-size: 9px; }
+.cabecalho-app { min-height: 82px; }
+.cabecalho-contexto { font-size: 10px; }
+.cabecalho-perfil { font-size: 14px; }
+.dados-usuario strong { font-size: 13px; }
+.dados-usuario small { font-size: 11px; }
+.menu-usuario-email { font-size: 12px; }
+.menu-usuario-popover button { font-size: 13px; }
+
+/* Conteúdo geral dos painéis */
+.pagina-conteudo { padding: 40px 44px 58px; }
+.dashboard-pagina { gap: 32px; }
+.sobretitulo-pagina { font-size: 11px; letter-spacing: 1.4px; }
+.titulo-pagina { font-size: clamp(29px, 3vw, 36px); }
+.descricao-pagina { font-size: 15px; line-height: 1.7; }
+.selo-administrador { font-size: 12px; padding: 10px 14px; }
+.faixa-introducao { padding: 19px 21px; }
+.faixa-introducao strong { font-size: 14px; }
+.faixa-introducao p { font-size: 13px; }
+.cabecalho-secao-dashboard h2, .proximas-etapas-cabecalho h2 { font-size: 17px; }
+.cabecalho-secao-dashboard p { font-size: 13px; }
+.rotulo-em-preparacao { font-size: 11px; }
+.indicador-titulo { font-size: 13px; }
+.indicador-descricao { font-size: 11px; }
+.indicador-sem-dado { font-size: 22px; }
+.cartao-atalho { padding: 17px; }
+.estado-vazio strong { font-size: 14px; }
+.estado-vazio p { font-size: 13px; }
+
+/* Missões e casas comunitárias: listagem, filtros e formulários */
+.botao-primario-estrutura, .botao-secundario-estrutura {
+  min-height: 44px; padding-inline: 17px; font-size: 14px; border-radius: 9px;
+}
+.estrutura-resumo { gap: 18px; margin: 22px 0; padding: 18px 21px; border-radius: 12px; }
+.estrutura-resumo-icone { width: 46px; height: 46px; }
+.estrutura-resumo strong { font-size: 21px; }
+.estrutura-resumo span { font-size: 12px; }
+.estrutura-resumo-divisor { height: 36px; }
+.estrutura-painel { border-radius: 13px; }
+.estrutura-painel-topo { padding: 21px 23px; gap: 20px; }
+.estrutura-painel-topo h2 { font-size: 17px; }
+.estrutura-painel-topo p { font-size: 13px; line-height: 1.5; }
+.estrutura-busca { min-width: 245px; height: 42px; padding-inline: 13px; }
+.estrutura-busca input { font-size: 14px; }
+.estrutura-filtros { gap: 10px; }
+.estrutura-filtros select, .estrutura-formulario select {
+  min-height: 42px; padding-inline: 12px 32px; font-size: 14px;
+}
+.estrutura-tabela th { padding: 15px 18px; font-size: 12px; }
+.estrutura-tabela td { padding: 17px 18px; font-size: 14px; line-height: 1.5; }
+.estrutura-tabela td strong { font-size: 14px; }
+.estrutura-status { padding: 5px 10px; font-size: 12px; }
+.estrutura-acoes { gap: 9px; }
+.botao-icone-estrutura { width: 36px; height: 36px; }
+.botao-texto-estrutura { gap: 6px; padding: 7px 4px; font-size: 12px; }
+.estrutura-carregando { min-height: 210px; font-size: 14px; }
+.estrutura-alerta { padding: 13px 15px; font-size: 13px; line-height: 1.5; }
+.estrutura-modal { width: min(100%, 560px); padding: 28px; border-radius: 15px; }
+.estrutura-modal-topo { margin-bottom: 24px; }
+.estrutura-modal-topo h2 { font-size: 23px; }
+.estrutura-formulario { gap: 18px; }
+.estrutura-formulario > label:not(.estrutura-check) { gap: 8px; font-size: 14px; }
+.estrutura-formulario input:not([type="checkbox"]),
+.estrutura-formulario textarea {
+  min-height: 46px; padding: 12px 14px; font-size: 15px; border-radius: 9px;
+}
+.estrutura-formulario textarea { min-height: 100px; }
+.estrutura-formulario select { min-height: 46px; }
+.estrutura-check { gap: 10px; font-size: 13px; }
+.estrutura-check input { width: 17px; height: 17px; }
+.estrutura-modal-acoes { gap: 11px; margin-top: 8px; padding-top: 18px; }
+
+@media (max-width: 1000px) {
+  .pagina-conteudo { padding-inline: 28px; }
+  .menu-lateral { width: 260px; flex-basis: 260px; }
+}
+
+@media (max-width: 760px) {
+  .menu-lateral { width: min(310px, 88vw); }
+  .cabecalho-app { min-height: 70px; }
+  .pagina-conteudo { padding: 28px 18px 42px; }
+  .titulo-pagina { font-size: clamp(27px, 7vw, 32px); }
+  .descricao-pagina { font-size: 14px; }
+  .estrutura-painel-topo { padding: 18px; }
+  .estrutura-busca { min-width: 0; height: 44px; }
+  .estrutura-filtros select { min-height: 44px; }
+  .estrutura-resumo { flex-wrap: wrap; }
+  .estrutura-tabela th, .estrutura-tabela td { padding: 13px 14px; }
+  .estrutura-modal { padding: 22px; }
+}
+
+@media (max-width: 480px) {
+  .pagina-conteudo { padding-inline: 15px; }
+  .estrutura-resumo { gap: 12px; padding: 15px; }
+  .estrutura-resumo span { font-size: 11px; }
+  .estrutura-painel-topo h2 { font-size: 16px; }
+  .estrutura-painel-topo p { font-size: 12px; }
+  .estrutura-modal { padding: 19px; }
+  .estrutura-modal-topo h2 { font-size: 21px; }
+  .estrutura-modal-acoes { flex-direction: column-reverse; }
+  .estrutura-modal-acoes button { width: 100%; }
+}
