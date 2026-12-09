@@ -1,5 +1,6 @@
-import { ModuloEmConstrucao } from "@/components/ModuloEmConstrucao";
+import { HistoricoSolicitacoes } from "@/components/solicitacoes/HistoricoSolicitacoes";
 
-export default function PaginaModulo() {
-  return <ModuloEmConstrucao titulo="Histórico de solicitações" descricao="Consulte todas as solicitações que você já realizou e acompanhe seus andamentos." />;
+export default function PaginaHistoricoSolicitacoes() {
+  return <HistoricoSolicitacoes />;
 }
+export const instant = false;

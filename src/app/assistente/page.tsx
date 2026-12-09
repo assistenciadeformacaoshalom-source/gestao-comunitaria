@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AlertCircle, Building2, BriefcaseBusiness, ClipboardList, Users, ArrowUpRight, Filter } from "lucide-react";
-
 export const instant = false;
 export default function DashboardAssistente() {
   return (

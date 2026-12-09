@@ -1,5 +1,6 @@
-import { ModuloEmConstrucao } from "@/components/ModuloEmConstrucao";
+import { NovaSolicitacao } from "@/components/solicitacoes/NovaSolicitacao";
 
-export default function PaginaModulo() {
-  return <ModuloEmConstrucao titulo="Nova solicitação" descricao="Registre uma solicitação para sua missão e casa comunitária. A indicação de um nome será opcional." />;
+export default function PaginaNovaSolicitacao() {
+  return <NovaSolicitacao />;
 }
+export const instant = false;

@@ -713,3 +713,80 @@ button {
   .estrutura-modal-acoes { flex-direction: column-reverse; }
   .estrutura-modal-acoes button { width: 100%; }
 }
+
+/* Fase 4 — fluxo de solicitações */
+.solicitacao-vinculo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+.solicitacao-vinculo > div { display: flex; flex-direction: column; gap: 7px; padding: 17px 19px; border: 1px solid #E5EBE6; border-radius: 11px; background: #fff; }
+.solicitacao-vinculo span, .solicitacao-dados-modal span { color: #8A988F; font-size: 11px; font-weight: 700; letter-spacing: .7px; }
+.solicitacao-vinculo strong { color: #405448; font-size: 16px; }
+.solicitacao-form-card { max-width: 850px; padding: 24px; border: 1px solid #E5EBE6; border-radius: 13px; background: #fff; box-shadow: var(--sombra-suave); }
+.solicitacao-form-intro { display: flex; align-items: center; gap: 13px; margin-bottom: 23px; padding-bottom: 18px; border-bottom: 1px solid #EDF1ED; }
+.solicitacao-form-icone { width: 45px; height: 45px; display: grid; place-items: center; color: #416A57; border-radius: 11px; background: #EDF3EE; }
+.solicitacao-form-intro h2 { margin: 0; color: #3E5146; font-size: 19px; }
+.solicitacao-form-intro p { margin: 5px 0 0; color: #829187; font-size: 14px; }
+.solicitacao-formulario { gap: 19px; }
+.solicitacao-formulario > label:not(.estrutura-check) { font-size: 14px; }
+.solicitacao-formulario label small { color: #89968E; font-size: 12px; font-weight: 400; }
+.solicitacao-formulario input:not([type="checkbox"]), .solicitacao-formulario textarea { padding: 12px 13px; font-size: 14px; }
+.solicitacao-formulario select { min-height: 44px; font-size: 14px; }
+.solicitacao-form-acoes { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 4px; padding-top: 18px; border-top: 1px solid #EDF1ED; }
+.solicitacao-form-acoes p { max-width: 430px; margin: 0; color: #829187; font-size: 13px; line-height: 1.6; }
+.solicitacao-form-acoes .botao-primario-estrutura { min-height: 45px; padding: 0 19px; font-size: 14px; }
+.solicitacao-status { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.solicitacao-status-pendente { color: #946B2F; background: #FBF2DF; }
+.solicitacao-status-em_analise { color: #426A8A; background: #EAF2F8; }
+.solicitacao-status-aprovada { color: #477354; background: #EDF5EE; }
+.solicitacao-status-recusada { color: #9A5149; background: #FBEFED; }
+.solicitacao-status-concluida { color: #5F6D64; background: #EEF1EF; }
+.solicitacao-lista { display: flex; flex-direction: column; gap: 13px; padding: 18px; }
+.solicitacao-historico-card { padding: 18px 19px; border: 1px solid #E7ECE8; border-radius: 10px; background: #fff; }
+.solicitacao-historico-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.solicitacao-historico-topo > div { display: flex; flex-direction: column; gap: 6px; }
+.solicitacao-historico-topo strong { color: #405448; font-size: 16px; }
+.solicitacao-historico-topo > div span { color: #89968E; font-size: 13px; }
+.solicitacao-detalhe { margin: 12px 0 0; color: #68796E; font-size: 14px; line-height: 1.6; }
+.solicitacao-detalhe b { color: #405448; }
+.solicitacao-feedback { display: flex; align-items: flex-start; gap: 11px; margin-top: 15px; padding: 13px 14px; color: #416A57; border: 1px solid #DDEBDD; border-radius: 9px; background: #F5F9F4; }
+.solicitacao-feedback > div { min-width: 0; }
+.solicitacao-feedback strong { font-size: 13px; }
+.solicitacao-feedback p { margin: 5px 0 0; color: #52655A; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.solicitacao-detalhes-historico { margin-top: 14px; padding-top: 12px; border-top: 1px solid #EDF1ED; color: #52655A; }
+.solicitacao-detalhes-historico summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+.solicitacao-detalhes-historico ol { display: flex; flex-direction: column; gap: 12px; margin: 13px 0 0; padding-left: 21px; }
+.solicitacao-detalhes-historico li { padding-left: 4px; font-size: 13px; }
+.solicitacao-detalhes-historico li strong { display: block; color: #405448; }
+.solicitacao-detalhes-historico li span { display: block; margin-top: 3px; color: #89968E; font-size: 12px; }
+.solicitacao-detalhes-historico li p { margin: 5px 0 0; line-height: 1.5; }
+.solicitacao-filtros { display: flex; align-items: center; gap: 9px; }
+.solicitacao-filtros select { min-height: 38px; max-width: 220px; padding: 0 30px 0 11px; color: #52655A; border: 1px solid #E3EAE4; border-radius: 7px; background: #FAFCFA; font: inherit; font-size: 13px; }
+.solicitacao-filtros .estrutura-busca { min-width: 220px; height: 38px; }
+.solicitacao-filtros .estrutura-busca input { font-size: 13px; }
+.solicitacao-tabela th { font-size: 12px; }
+.solicitacao-tabela td { font-size: 13px; }
+.solicitacao-tabela td strong { font-size: 14px; }
+.solicitacao-tabela td small { display: block; margin-top: 4px; color: #89968E; font-size: 12px; }
+.solicitacao-linha-pendente td { background: #FFFCF5; }
+.solicitacao-linha-pendente td:first-child { box-shadow: inset 3px 0 #D5AD65; }
+.solicitacao-modal { width: min(100%, 620px); }
+.solicitacao-dados-modal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-bottom: 15px; padding: 15px; border: 1px solid #E7ECE8; border-radius: 9px; background: #FAFCFA; }
+.solicitacao-dados-modal > div { display: flex; flex-direction: column; gap: 5px; }
+.solicitacao-dados-modal span { font-size: 10px; }
+.solicitacao-dados-modal strong { color: #405448; font-size: 14px; }
+.solicitacao-observacao-modal { margin: 0 0 17px; padding: 13px 14px; border-left: 3px solid #C8D7CA; border-radius: 0 8px 8px 0; background: #F7FAF7; }
+.solicitacao-observacao-modal strong { color: #405448; font-size: 13px; }
+.solicitacao-observacao-modal p { margin: 6px 0 0; color: #68796E; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.solicitacao-modal .estrutura-formulario > label:not(.estrutura-check) { font-size: 13px; }
+.solicitacao-modal .estrutura-formulario textarea { font-size: 14px; }
+.solicitacao-modal .estrutura-formulario select { font-size: 14px; }
+@media (max-width: 760px) {
+  .solicitacao-vinculo { grid-template-columns: 1fr; }
+  .solicitacao-filtros { width: 100%; align-items: stretch; flex-direction: column; }
+  .solicitacao-filtros select, .solicitacao-filtros .estrutura-busca { width: 100%; max-width: none; }
+  .solicitacao-form-acoes { align-items: stretch; flex-direction: column; }
+  .solicitacao-form-acoes .botao-primario-estrutura { width: 100%; }
+}
+@media (max-width: 480px) {
+  .solicitacao-form-card { padding: 17px; }
+  .solicitacao-historico-topo { flex-direction: column; }
+  .solicitacao-dados-modal { grid-template-columns: 1fr; }
+}

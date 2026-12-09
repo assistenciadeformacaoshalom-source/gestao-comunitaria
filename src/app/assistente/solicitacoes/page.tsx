@@ -1,6 +1,6 @@
-import { ModuloEmConstrucao } from "@/components/ModuloEmConstrucao";
+import { GestaoSolicitacoes } from "@/components/solicitacoes/GestaoSolicitacoes";
 
-export default function PaginaModulo() {
-  return <ModuloEmConstrucao titulo="Solicitações" descricao="Gerencie solicitações, atualize status e registre feedbacks." />;
+export default function PaginaSolicitacoes() {
+  return <GestaoSolicitacoes />;
 }
 export const instant = false;
