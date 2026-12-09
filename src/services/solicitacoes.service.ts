@@ -107,6 +107,12 @@ export async function atualizarSolicitacao(
     throw new Error("Somente a equipe de formação pode atualizar solicitações.");
   }
 
+  console.log({
+  status: dados.status,
+  alteradoPorUid: usuario.uid,
+  alteradoPorNome: usuario.nome,
+});
+
   const atualizacao: Record<string, unknown> = {
     status: dados.status,
     feedback: dados.feedback?.trim() || "",
