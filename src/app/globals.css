@@ -790,3 +790,33 @@ button {
   .solicitacao-historico-topo { flex-direction: column; }
   .solicitacao-dados-modal { grid-template-columns: 1fr; }
 }
+
+/* Dashboard do Assistente — indicadores e solicitações conectados ao Firestore */
+.indicador-numero-dashboard { color: #344B3F; font-size: 25px; font-weight: 700; line-height: 1; }
+.dashboard-acoes-topo { display: flex; align-items: center; gap: 16px; }
+.botao-atualizar-dashboard { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; color: #416A57; border: 1px solid #DCE8DF; border-radius: 8px; background: #fff; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.botao-atualizar-dashboard:hover { background: #F3F7F3; }
+.botao-atualizar-dashboard:disabled { opacity: .6; cursor: wait; }
+.filtro-missao-dashboard { min-height: 58px; }
+.filtro-missao-dashboard label { font-size: 13px; }
+.filtro-missao-dashboard select { min-height: 38px; min-width: 220px; font-size: 13px; }
+.filtro-missao-dashboard .ajuda-filtro { margin-left: auto; font-size: 12px; }
+.dashboard-solicitacoes-lista { display: flex; flex-direction: column; gap: 10px; padding: 15px; border: 1px solid #E7ECE8; border-radius: 12px; background: #fff; }
+.dashboard-solicitacao-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 16px; border: 1px solid #E8EDE9; border-radius: 9px; background: #fff; }
+.dashboard-solicitacao-pendente { border-color: #EADCC7; background: #FFFCF7; }
+.dashboard-solicitacao-conteudo { min-width: 0; flex: 1; }
+.dashboard-solicitacao-titulo { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.dashboard-solicitacao-titulo strong { color: #3B5044; font-size: 15px; }
+.dashboard-solicitacao-conteudo p { margin: 8px 0 4px; color: #69796F; font-size: 13px; }
+.dashboard-solicitacao-conteudo p b { color: #465B4E; }
+.dashboard-solicitacao-conteudo small { color: #8A978F; font-size: 12px; }
+.dashboard-solicitacao-alerta { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: #9A713F; font-size: 12px; font-weight: 700; }
+.dashboard-lista-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 3px 0; color: #829087; font-size: 12px; }
+.dashboard-lista-rodape a { display: inline-flex; align-items: center; gap: 5px; color: #38664F; font-weight: 700; text-decoration: none; }
+.mensagem-erro-dashboard { padding: 13px 15px; color: #934A42; border: 1px solid #F0D8D4; border-radius: 9px; background: #FFF5F3; font-size: 13px; }
+@media (max-width: 760px) {
+  .dashboard-acoes-topo { align-items: flex-start; flex-wrap: wrap; }
+  .dashboard-solicitacao-item { align-items: flex-start; }
+  .filtro-missao-dashboard .ajuda-filtro { width: 100%; margin-left: 28px; }
+  .dashboard-lista-rodape { align-items: flex-start; flex-direction: column; }
+}
