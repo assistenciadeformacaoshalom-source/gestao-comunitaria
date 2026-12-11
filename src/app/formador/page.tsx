@@ -32,7 +32,6 @@ import {
   textoTipoSolicitacao,
 } from "@/components/solicitacoes/formatacao";
 
-
 export default function DashboardFormador() {
   const { usuario } = useAutenticacao();
   const [itens, setItens] = useState<Solicitacao[]>([]);
@@ -163,7 +162,7 @@ export default function DashboardFormador() {
                 {recentes.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong>{textoTipoSolicitacao(item.tipo)}</strong>&nbsp;&nbsp;
+                      <strong>{textoTipoSolicitacao(item.tipo)}</strong>
                       {item.nomeIndicado && <small className="dashboard-formador-indicado">Indicação: {item.nomeIndicado}</small>}
                     </td>
                     <td>{formatarDataSolicitacao(item.criadoEm)}</td>

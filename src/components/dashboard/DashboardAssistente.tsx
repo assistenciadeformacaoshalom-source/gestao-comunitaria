@@ -19,6 +19,8 @@ import { useAutenticacao } from "@/contexts/ContextoAutenticacao";
 import { listarMissoes } from "@/services/estrutura.service";
 import { listarSolicitacoes } from "@/services/solicitacoes.service";
 import type { Missao } from "@/types/missao";
+import type { Regional } from "@/types/regional";
+import { listarRegionais } from "@/services/estrutura.service";
 import type { Solicitacao } from "@/types/solicitacao";
 import {
   classeStatusSolicitacao,
@@ -30,6 +32,8 @@ import {
 export function DashboardAssistente() {
   const { usuario, carregando: carregandoUsuario } = useAutenticacao();
   const [missoes, setMissoes] = useState<Missao[]>([]);
+  const [regionais, setRegionais] = useState<Regional[]>([]);
+  const [regionalFiltro, setRegionalFiltro] = useState("");
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [missaoFiltro, setMissaoFiltro] = useState("");
   const [carregando, setCarregando] = useState(true);
@@ -41,11 +45,13 @@ export function DashboardAssistente() {
     setCarregando(true);
     setErro("");
     try {
-      const [listaMissoes, listaSolicitacoes] = await Promise.all([
+      const [listaMissoes, listaSolicitacoes, listaRegionais] = await Promise.all([
         listarMissoes(usuario),
         listarSolicitacoes(usuario, missaoFiltro || undefined),
+        listarRegionais(usuario),
       ]);
       setMissoes(listaMissoes);
+      setRegionais(listaRegionais);
       setSolicitacoes(listaSolicitacoes);
       setAtualizadoEm(new Date());
     } catch (e) {
@@ -59,15 +65,16 @@ export function DashboardAssistente() {
     if (!carregandoUsuario && usuario) void carregar();
   }, [carregandoUsuario, usuario, carregar]);
 
+  const solicitacoesVisiveis = useMemo(() => solicitacoes.filter(item => !regionalFiltro || missoes.some(m => m.id === item.missaoId && m.regionalId === regionalFiltro)), [solicitacoes, regionalFiltro, missoes]);
   const novas = useMemo(
-    () => solicitacoes.filter((item) => item.status === "pendente"),
-    [solicitacoes]
+    () => solicitacoesVisiveis.filter((item) => item.status === "pendente"),
+    [solicitacoesVisiveis]
   );
   const emAndamento = useMemo(
-    () => solicitacoes.filter((item) => item.status === "pendente" || item.status === "em_analise"),
-    [solicitacoes]
+    () => solicitacoesVisiveis.filter((item) => item.status === "pendente" || item.status === "em_analise"),
+    [solicitacoesVisiveis]
   );
-  const recentes = solicitacoes.slice(0, 6);
+  const recentes = solicitacoesVisiveis.slice(0, 6);
 
   if (carregandoUsuario || !usuario) {
     return <div className="estado-vazio"><Loader2 className="girando" size={24} /><p>Carregando painel...</p></div>;
@@ -96,12 +103,12 @@ export function DashboardAssistente() {
           <span className="indicador-descricao">Pendentes ou em análise</span>
         </article>
         <article className="cartao-indicador">
-          <div className="indicador-topo"><span className="indicador-icone"><ClipboardList size={19} /></span><strong className="indicador-numero-dashboard">{carregando ? "—" : solicitacoes.length}</strong></div>
+          <div className="indicador-topo"><span className="indicador-icone"><ClipboardList size={19} /></span><strong className="indicador-numero-dashboard">{carregando ? "—" : solicitacoesVisiveis.length}</strong></div>
           <strong className="indicador-titulo">Solicitações</strong>
           <span className="indicador-descricao">Registros no filtro atual</span>
         </article>
         <article className="cartao-indicador">
-          <div className="indicador-topo"><span className="indicador-icone"><BriefcaseBusiness size={19} /></span><strong className="indicador-numero-dashboard">{carregando ? "—" : missoes.length}</strong></div>
+          <div className="indicador-topo"><span className="indicador-icone"><BriefcaseBusiness size={19} /></span><strong className="indicador-numero-dashboard">{carregando ? "—" : missoes.filter(m => !regionalFiltro || m.regionalId === regionalFiltro).length}</strong></div>
           <strong className="indicador-titulo">Missões</strong>
           <span className="indicador-descricao">Missões cadastradas</span>
         </article>
@@ -118,10 +125,14 @@ export function DashboardAssistente() {
 
         <div className="filtro-missao filtro-missao-dashboard">
           <Filter size={18} />
-          <label htmlFor="filtro-missao-dashboard">Filtrar por missão</label>
+          <label htmlFor="filtro-regional-dashboard">Regional</label>
+          <select id="filtro-regional-dashboard" value={regionalFiltro} onChange={(e) => { setRegionalFiltro(e.target.value); setMissaoFiltro(""); }}>
+            <option value="">Todas as Regionais</option>{regionais.map((r) => <option key={r.id} value={r.id}>{r.nome}</option>)}
+          </select>
+          <label htmlFor="filtro-missao-dashboard">Missão</label>
           <select id="filtro-missao-dashboard" value={missaoFiltro} onChange={(e) => setMissaoFiltro(e.target.value)}>
             <option value="">Todas as missões</option>
-            {missoes.map((missao) => <option key={missao.id} value={missao.id}>{missao.nome}</option>)}
+            {missoes.filter(m => !regionalFiltro || m.regionalId === regionalFiltro).map((missao) => <option key={missao.id} value={missao.id}>{missao.nome}</option>)}
           </select>
           {atualizadoEm && <span className="ajuda-filtro">Atualizado às {atualizadoEm.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span>}
         </div>
@@ -144,7 +155,7 @@ export function DashboardAssistente() {
                 {item.status === "pendente" && <span className="dashboard-solicitacao-alerta"><AlertCircle size={15} /> Nova</span>}
               </article>
             ))}
-            <div className="dashboard-lista-rodape"><span>Exibindo {recentes.length} de {solicitacoes.length} solicitações</span><Link href="/assistente/solicitacoes">Abrir gerenciamento <ArrowUpRight size={15} /></Link></div>
+            <div className="dashboard-lista-rodape"><span>Exibindo {recentes.length} de {solicitacoesVisiveis.length} solicitações</span><Link href="/assistente/solicitacoes">Abrir gerenciamento <ArrowUpRight size={15} /></Link></div>
           </div>
         )}
       </section>

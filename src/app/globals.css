@@ -791,6 +791,7 @@ button {
   .solicitacao-dados-modal { grid-template-columns: 1fr; }
 }
 
+/* Complementos do dashboard do Assistente e filtros regionais */
 /* Dashboard do Assistente — indicadores e solicitações conectados ao Firestore */
 .indicador-numero-dashboard { color: #344B3F; font-size: 25px; font-weight: 700; line-height: 1; }
 .dashboard-acoes-topo { display: flex; align-items: center; gap: 16px; }
@@ -820,3 +821,5 @@ button {
   .filtro-missao-dashboard .ajuda-filtro { width: 100%; margin-left: 28px; }
   .dashboard-lista-rodape { align-items: flex-start; flex-direction: column; }
 }
+.dashboard-formador-indicado { display: block; margin-top: 4px; color: #718078; font-size: 13px; }
+.dashboard-formador-link-historico { display: flex; justify-content: flex-end; margin-top: 16px; }

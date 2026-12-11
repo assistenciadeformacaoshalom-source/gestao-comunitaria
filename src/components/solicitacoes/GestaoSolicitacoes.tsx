@@ -6,6 +6,8 @@ import { useAutenticacao } from "@/contexts/ContextoAutenticacao";
 import { listarMissoes } from "@/services/estrutura.service";
 import { atualizarSolicitacao, listarSolicitacoes } from "@/services/solicitacoes.service";
 import type { Missao } from "@/types/missao";
+import type { Regional } from "@/types/regional";
+import { listarRegionais } from "@/services/estrutura.service";
 import type { Solicitacao, StatusSolicitacao } from "@/types/solicitacao";
 import { classeStatusSolicitacao, formatarDataSolicitacao, textoStatusSolicitacao, textoTipoSolicitacao } from "./formatacao";
 
@@ -15,6 +17,8 @@ export function GestaoSolicitacoes() {
   const { usuario } = useAutenticacao();
   const [itens, setItens] = useState<Solicitacao[]>([]);
   const [missoes, setMissoes] = useState<Missao[]>([]);
+  const [regionais, setRegionais] = useState<Regional[]>([]);
+  const [regionalFiltro, setRegionalFiltro] = useState("");
   const [missaoFiltro, setMissaoFiltro] = useState("");
   const [busca, setBusca] = useState("");
   const [statusFiltro, setStatusFiltro] = useState("todos");
@@ -31,11 +35,12 @@ export function GestaoSolicitacoes() {
     if (!usuario) return;
     setCarregando(true); setErro("");
     try {
-      const [solicitacoes, listaMissoes] = await Promise.all([
-        listarSolicitacoes(usuario, usuario.perfil === "assistente_formacao" ? missaoFiltro || undefined : undefined),
+      const [solicitacoes, listaMissoes, listaRegionais] = await Promise.all([
+        listarSolicitacoes(usuario, ["assistente_formacao", "administrador"].includes(usuario.perfil) ? missaoFiltro || undefined : undefined),
         listarMissoes(usuario),
+        listarRegionais(usuario),
       ]);
-      setItens(solicitacoes); setMissoes(listaMissoes);
+      setItens(solicitacoes); setMissoes(listaMissoes); setRegionais(listaRegionais);
     } catch (e) { setErro(e instanceof Error ? e.message : "Não foi possível carregar as solicitações."); }
     finally { setCarregando(false); }
   }, [usuario, missaoFiltro]);
@@ -47,9 +52,10 @@ export function GestaoSolicitacoes() {
     return itens.filter(item => {
       const nomeMissao = missoes.find(m => m.id === item.missaoId)?.nome || "";
       const correspondeBusca = !termo || [item.solicitanteNome, item.nomeIndicado || "", nomeMissao, textoTipoSolicitacao(item.tipo)].some(v => v.toLocaleLowerCase("pt-BR").includes(termo));
-      return correspondeBusca && (statusFiltro === "todos" || item.status === statusFiltro);
+      const correspondeRegional = !regionalFiltro || missoes.find(m => m.id === item.missaoId)?.regionalId === regionalFiltro;
+      return correspondeBusca && correspondeRegional && (statusFiltro === "todos" || item.status === statusFiltro);
     });
-  }, [itens, busca, missoes, statusFiltro]);
+  }, [itens, busca, missoes, statusFiltro, regionalFiltro]);
 
   function abrirEdicao(item: Solicitacao) {
     setEdicao(item); setStatus(item.status); setFeedback(item.feedback || ""); setObservacaoHistorico(""); setErro("");
@@ -75,7 +81,7 @@ export function GestaoSolicitacoes() {
     {mensagem && <p className="estrutura-alerta sucesso"><CheckCircle2 size={17}/>{mensagem}<button onClick={() => setMensagem("")} aria-label="Fechar aviso"><X size={15}/></button></p>}
     {erro && !edicao && <p className="estrutura-alerta erro">{erro}</p>}
     <section className="estrutura-painel"><div className="estrutura-painel-topo solicitacao-painel-topo"><div><h2>Solicitações recebidas</h2><p>As solicitações pendentes ficam destacadas para facilitar a identificação.</p></div><div className="solicitacao-filtros">
-      {usuario?.perfil === "assistente_formacao" && <select aria-label="Filtrar por missão" value={missaoFiltro} onChange={e => setMissaoFiltro(e.target.value)}><option value="">Todas as missões</option>{missoes.map(m => <option key={m.id} value={m.id}>{m.nome}</option>)}</select>}
+      {(usuario?.perfil === "assistente_formacao" || usuario?.perfil === "administrador") && <><select aria-label="Filtrar por Regional" value={regionalFiltro} onChange={e => {setRegionalFiltro(e.target.value);setMissaoFiltro("");}}><option value="">Todas as Regionais</option>{regionais.map(r=><option key={r.id} value={r.id}>{r.nome}</option>)}</select><select aria-label="Filtrar por missão" value={missaoFiltro} onChange={e => setMissaoFiltro(e.target.value)}><option value="">Todas as missões</option>{missoes.filter(m=>!regionalFiltro||m.regionalId===regionalFiltro).map(m => <option key={m.id} value={m.id}>{m.nome}</option>)}</select></>}
       <select aria-label="Filtrar por situação" value={statusFiltro} onChange={e => setStatusFiltro(e.target.value)}><option value="todos">Todas as situações</option>{statusDisponiveis.map(s => <option key={s} value={s}>{textoStatusSolicitacao(s)}</option>)}</select>
       <label className="estrutura-busca"><Search size={16}/><input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar solicitação..."/></label>
     </div></div>

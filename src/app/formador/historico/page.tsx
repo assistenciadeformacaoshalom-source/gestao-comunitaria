@@ -3,4 +3,3 @@ import { HistoricoSolicitacoes } from "@/components/solicitacoes/HistoricoSolici
 export default function PaginaHistoricoSolicitacoes() {
   return <HistoricoSolicitacoes />;
 }
-export const instant = false;

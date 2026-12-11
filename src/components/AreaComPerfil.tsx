@@ -19,6 +19,7 @@ import {
   UserRound,
   X,
   BriefcaseBusiness,
+  MapPinned,
   History,
   PlusCircle,
 } from "lucide-react";
@@ -38,6 +39,7 @@ const configuracaoPerfil: Record<PerfilUsuario, { titulo: string; descricao: str
     base: "/admin",
     menu: [
       { titulo: "Dashboard", href: "/admin", icone: LayoutDashboard },
+      { titulo: "Regionais", href: "/admin/regionais", icone: MapPinned },
       { titulo: "Missões", href: "/admin/missoes", icone: BriefcaseBusiness },
       { titulo: "Casas comunitárias", href: "/admin/casas", icone: Building2 },
       { titulo: "Formadores", href: "/admin/formadores", icone: Users },
@@ -53,6 +55,7 @@ const configuracaoPerfil: Record<PerfilUsuario, { titulo: string; descricao: str
     base: "/assistente",
     menu: [
       { titulo: "Dashboard", href: "/assistente", icone: LayoutDashboard },
+      { titulo: "Regionais", href: "/assistente/regionais", icone: MapPinned },
       { titulo: "Missões", href: "/assistente/missoes", icone: BriefcaseBusiness },
       { titulo: "Casas comunitárias", href: "/assistente/casas", icone: Building2 },
       { titulo: "Formadores", href: "/assistente/formadores", icone: Users },

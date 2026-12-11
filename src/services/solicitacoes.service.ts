@@ -73,7 +73,7 @@ export async function listarSolicitacoes(
       where("solicitanteUid", "==", usuario.uid),
       orderBy("criadoEm", "desc")
     );
-  } else if (usuario.perfil === "assistente_formacao" && missaoId) {
+  } else if (["assistente_formacao", "administrador"].includes(usuario.perfil) && missaoId) {
     consulta = query(
       referencia,
       where("missaoId", "==", missaoId),
@@ -106,12 +106,6 @@ export async function atualizarSolicitacao(
   ) {
     throw new Error("Somente a equipe de formação pode atualizar solicitações.");
   }
-
-  console.log({
-  status: dados.status,
-  alteradoPorUid: usuario.uid,
-  alteradoPorNome: usuario.nome,
-});
 
   const atualizacao: Record<string, unknown> = {
     status: dados.status,
