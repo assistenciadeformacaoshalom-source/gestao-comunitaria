@@ -149,7 +149,7 @@ export function DashboardAssistente() {
               <article className={`dashboard-solicitacao-item ${item.status === "pendente" ? "dashboard-solicitacao-pendente" : ""}`} key={item.id}>
                 <div className="dashboard-solicitacao-conteudo">
                   <div className="dashboard-solicitacao-titulo"><strong>{textoTipoSolicitacao(item.tipo)}</strong><span className={classeStatusSolicitacao(item.status)}>{textoStatusSolicitacao(item.status)}</span></div>
-                  <p><b>Solicitante:</b> {item.solicitanteNome}{item.nomeIndicado ? ` · Indicação: ${item.nomeIndicado}` : ""}</p>
+                  <p><b>Solicitante:</b> {item.solicitanteNome}{(item.pessoaIndicadaNome || item.nomeIndicado) ? ` · Indicação: ${item.pessoaIndicadaNome || item.nomeIndicado}` : ""}</p>
                   <small>Enviada em {formatarDataSolicitacao(item.criadoEm)}</small>
                 </div>
                 {item.status === "pendente" && <span className="dashboard-solicitacao-alerta"><AlertCircle size={15} /> Nova</span>}

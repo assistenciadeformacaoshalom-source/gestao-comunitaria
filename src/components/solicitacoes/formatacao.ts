@@ -2,7 +2,17 @@ import type { Timestamp } from "firebase/firestore";
 import type { StatusSolicitacao, TipoSolicitacao } from "@/types/solicitacao";
 
 export function textoTipoSolicitacao(tipo: TipoSolicitacao) {
-  return tipo === "novo_coordenador_casa" ? "Novo Coordenador de Casa" : "Novo Ecônomo";
+  const textos: Record<TipoSolicitacao, string> = {
+    coordenadora_residencia_feminina: "Coordenadora de Residência Feminina",
+    coordenador_residencia_masculina: "Coordenador de Residência Masculina",
+    coordenacao_alimentacao: "Coordenador(a) da Alimentação",
+    formador_assistente: "Formador(a) Assistente",
+    formador_postulantes: "Formador(a) dos Postulantes",
+    economo_casa: "Ecônomo(a) de Casa",
+    novo_coordenador_casa: "Novo Coordenador de Casa (registro antigo)",
+    novo_economo: "Novo Ecônomo (registro antigo)",
+  };
+  return textos[tipo] || "Solicitação";
 }
 
 export function textoStatusSolicitacao(status: StatusSolicitacao) {

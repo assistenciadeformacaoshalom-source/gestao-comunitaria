@@ -163,7 +163,7 @@ export default function DashboardFormador() {
                   <tr key={item.id}>
                     <td>
                       <strong>{textoTipoSolicitacao(item.tipo)}</strong>
-                      {item.nomeIndicado && <small className="dashboard-formador-indicado">Indicação: {item.nomeIndicado}</small>}
+                      {(item.pessoaIndicadaNome || item.nomeIndicado) && <small className="dashboard-formador-indicado">Indicação: {item.pessoaIndicadaNome || item.nomeIndicado}</small>}
                     </td>
                     <td>{formatarDataSolicitacao(item.criadoEm)}</td>
                     <td><span className={classeStatusSolicitacao(item.status)}>{textoStatusSolicitacao(item.status)}</span></td>

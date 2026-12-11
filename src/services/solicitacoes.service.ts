@@ -34,7 +34,7 @@ export async function criarSolicitacao(
     throw new Error("Somente um Formador Comunitário com vínculo ativo pode enviar solicitações.");
   }
 
-  if (!["novo_coordenador_casa", "novo_economo"].includes(dados.tipo)) {
+  if (!["coordenadora_residencia_feminina", "coordenador_residencia_masculina", "coordenacao_alimentacao", "formador_assistente", "formador_postulantes", "economo_casa"].includes(dados.tipo)) {
     throw new Error("Tipo de solicitação inválido.");
   }
 
@@ -44,8 +44,14 @@ export async function criarSolicitacao(
     solicitanteNome: usuario.nome,
     missaoId: usuario.missaoId,
     casaComunitariaId: usuario.casaComunitariaId,
-    nomeIndicado: dados.nomeIndicado?.trim() || "",
-    observacaoInicial: dados.observacaoInicial?.trim() || "",
+    pessoaAtualNome: dados.pessoaAtualNome.trim(),
+    pessoaAtualNivelFormativo: dados.pessoaAtualNivelFormativo,
+    motivoMudanca: dados.motivoMudanca,
+    motivoMudancaOutro: dados.motivoMudanca === "Outro" ? dados.motivoMudancaOutro?.trim() || "" : "",
+    pessoaIndicadaNome: dados.pessoaIndicadaNome?.trim() || "",
+    pessoaIndicadaNivelFormativo: dados.pessoaIndicadaNivelFormativo || "",
+    pessoaIndicadaApostolados: dados.pessoaIndicadaApostolados?.trim() || "",
+    pessoaIndicadaHabilidadesPerfil: dados.pessoaIndicadaHabilidadesPerfil?.trim() || "",
     status: "pendente",
     feedback: "",
     historico: [],
