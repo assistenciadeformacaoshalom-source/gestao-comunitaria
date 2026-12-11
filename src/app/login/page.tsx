@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Church, Users, LockKeyhole } from "lucide-react";
@@ -15,6 +15,11 @@ export default function PaginaLogin() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
+  const [ano, setAno] = useState("");
+
+  useEffect(() => {
+    setAno(new Date().getFullYear().toString());
+  }, []);
 
   async function realizarLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -174,7 +179,7 @@ export default function PaginaLogin() {
           </Link>
 
           <div className="login-rodape">
-            Gestão Comunitária © {new Date().getFullYear()}
+            Gestão Comunitária © {ano}
             <br />
             Acesso exclusivo a usuários autorizados.
           </div>
